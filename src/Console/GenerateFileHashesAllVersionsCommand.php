@@ -99,7 +99,7 @@ class GenerateFileHashesAllVersionsCommand extends Command
             }
 
             $mappedFileHashesWithCount = array_map(
-                function ($fileHash) use ($fileHashesWithCount, $instances, $output) {
+                function ($fileHash) use ($fileHashesWithCount, $instances, $output, $filePath) {
                     $lineCount = null;
                     $fileContent = null;
                     $length = null;
@@ -114,6 +114,7 @@ class GenerateFileHashesAllVersionsCommand extends Command
 
                     $info = $lineCount . ' lines (' . $length . ' chars) ' . $fileHash . ' x ' . $fileHashesWithCount[$fileHash];
                     if ($output->getVerbosity() >= OutputInterface::VERBOSITY_VERBOSE) {
+                        $info .= ' ' . $instances[0]->name . '/' . $filePath;
                         return $info . PHP_EOL . $fileContent;
                     }
                     return $info;
@@ -193,7 +194,7 @@ class GenerateFileHashesAllVersionsCommand extends Command
             }
 
             if ($this->matches($instanceResults, $instanceResult, $version)) {
-                $output->writeln('Match found for version ' . $version . ' and hash ' . $instanceResult->fileHash, OutputInterface::VERBOSITY_VERBOSE);
+                $output->writeln('Match found for version ' . $version . ' and hash ' . $instanceResult->fileHash, OutputInterface::VERBOSITY_VERY_VERBOSE);
 
                 if (!isset($foundMatchesForHash[$instanceResult->fileHash])) {
                     $foundMatchesForHash[$instanceResult->fileHash] = 0;
@@ -259,7 +260,7 @@ class GenerateFileHashesAllVersionsCommand extends Command
     private function getInstances(): array
     {
         $client = new Client();
-        $response = $client->get('https://ether-scan.stefans-entwicklerecke.de/api/instances?filterPackageVersion=1');
+        $response = $client->get('https://ether-scan.stefans-entwicklerecke.de/api/instances?filterPackageVersion=1&updatedInLastDays=1');
 
         $body = (string)$response->getBody();
         $data = json_decode($body, true);

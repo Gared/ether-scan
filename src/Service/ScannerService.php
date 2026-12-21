@@ -13,6 +13,7 @@ use Gared\EtherScan\Service\Scanner\Health\HealthScanner;
 use Gared\EtherScan\Service\Scanner\PluginDefinitionScanner;
 use Gared\EtherScan\Service\Scanner\StaticFilesScanner;
 use Gared\EtherScan\Service\Scanner\StatsScanner;
+use Gared\EtherScan\Service\Scanner\TlsCertificateScanner;
 use Gared\EtherScan\Service\Scanner\PadSocketIoScanner;
 use GuzzleHttp\Client;
 use GuzzleHttp\HandlerStack;
@@ -33,6 +34,7 @@ class ScannerService
     private AdminScanner $adminScanner;
     private PadSocketIoScanner $padSocketIoScanner;
     private StatsScanner $statsScanner;
+    private TlsCertificateScanner $tlsCertificateScanner;
 
     public function __construct()
     {
@@ -73,6 +75,7 @@ class ScannerService
             $this->client,
         );
         $this->statsScanner = new StatsScanner($this->client);
+        $this->tlsCertificateScanner = new TlsCertificateScanner();
     }
 
     /**
@@ -86,6 +89,7 @@ class ScannerService
         $config = new Config($url, $timeout);
         $versionRangeService = new VersionRangeService();
 
+        $this->tlsCertificateScanner->scan($config, $callback);
         $this->baseUrlScanner->scan($config);
         $this->apiEndpointScanner->scan($config, $versionRangeService, $callback);
         $this->staticFilesScanner->scan($config, $versionRangeService, $callback);

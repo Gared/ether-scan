@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace Gared\EtherScan\Service;
 
 use Exception;
+use Gared\EtherScan\Model\TlsCertificateResult;
 use Gared\EtherScan\Service\Scanner\Health\HealthResponseException;
 use GuzzleHttp\Exception\GuzzleException;
 use JsonException;
@@ -46,6 +47,8 @@ interface ScannerServiceCallbackInterface
     public function onHealthResult(array $data): void;
 
     public function onHealthException(HealthResponseException $e): void;
+
+    public function onTlsCertificate(TlsCertificateResult $result): void;
 
     public function onScanAdminStart(): void;
 

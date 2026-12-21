@@ -15,6 +15,7 @@
   "require": {
     "php": ">=8.4",
     "ext-json": "*",
+    "ext-openssl": "*",
     "guzzlehttp/guzzle": "^8.0",
     "symfony/console": "^6.4|^7.4|^8.0",
     "elephantio/elephant.io": "5.1.*"

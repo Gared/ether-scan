@@ -1,4 +1,6 @@
 
+ ! [NOTE] TLS certificate check skipped: TLS not in use (plain http)
+
 Starting scan of api: http://localhost:9001/
 ============================================
 
