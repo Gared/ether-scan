@@ -5,6 +5,7 @@ namespace Gared\EtherScan\Console;
 
 use DateTimeImmutable;
 use DateTimeInterface;
+use Gared\EtherScan\Model\TlsCertificateResult;
 use Gared\EtherScan\Service\Scanner\Health\HealthResponseException;
 use Gared\EtherScan\Service\ScannerServiceCallbackInterface;
 use GuzzleHttp\Exception\GuzzleException;
@@ -114,6 +115,31 @@ readonly class ScanCommandOutputHelper implements ScannerServiceCallbackInterfac
     public function onHealthException(HealthResponseException $e): void
     {
         $this->symfonyStyle->error($e->getMessage());
+    }
+
+    public function onTlsCertificate(TlsCertificateResult $result): void
+    {
+        if ($result->applicable === false) {
+            $this->symfonyStyle->note('TLS certificate check skipped: ' . ($result->error ?? 'TLS not in use'));
+            return;
+        }
+
+        if ($result->valid === false) {
+            $this->symfonyStyle->error('TLS certificate is not valid: ' . ($result->error ?? 'unknown reason'));
+            return;
+        }
+
+        $this->symfonyStyle->success('TLS certificate is valid');
+
+        if (count($result->hostnames) > 0) {
+            $this->symfonyStyle->writeln('Hostnames: ' . implode(', ', $result->hostnames), OutputInterface::VERBOSITY_VERBOSE);
+        }
+        if ($result->issuer !== null) {
+            $this->symfonyStyle->writeln('Issuer: ' . $result->issuer, OutputInterface::VERBOSITY_VERBOSE);
+        }
+        if ($result->validTo !== null) {
+            $this->symfonyStyle->writeln('Valid until: ' . $result->validTo->format(DateTimeInterface::RFC3339), OutputInterface::VERBOSITY_VERBOSE);
+        }
     }
 
     public function onScanAdminStart(): void

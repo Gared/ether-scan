@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "bccbf2ca69abc2cf6c7dc5ae9d6417c3",
+    "content-hash": "9f2751434a9ff1c9fc55a48f7f43af30",
     "packages": [
         {
             "name": "elephantio/elephant.io",
@@ -3330,7 +3330,8 @@
     "prefer-lowest": false,
     "platform": {
         "php": ">=8.4",
-        "ext-json": "*"
+        "ext-json": "*",
+        "ext-openssl": "*"
     },
     "platform-dev": {},
     "plugin-api-version": "2.9.0"
