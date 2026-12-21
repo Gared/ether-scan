@@ -13,10 +13,10 @@
     }
   },
   "require": {
-    "php": ">=8.3",
+    "php": ">=8.4",
     "ext-json": "*",
     "guzzlehttp/guzzle": "^8.0",
-    "symfony/console": "^6.4|^7.0|^8.0",
+    "symfony/console": "^6.4|^7.4|^8.0",
     "elephantio/elephant.io": "5.1.*"
   },
   "require-dev": {
