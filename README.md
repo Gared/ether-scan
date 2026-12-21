@@ -19,7 +19,7 @@ You can try this tool out on https://scanner.etherpad.org/instances which is usi
 
 ## Requirements
 
-You need PHP 8.3 or higher to run this tool.
+You need PHP 8.4 or higher to run this tool.
 
 ## Usage
 
