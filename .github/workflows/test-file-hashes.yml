@@ -13,6 +13,8 @@ jobs:
     outputs:
       matrix: '[
           { tag: "${{ steps.etherpad-version-cleaned.outputs.version }}", expected: "${{ steps.etherpad-version-cleaned.outputs.version }}" },
+          { tag: "3.5.0", expected: "3.5.0" },
+          { tag: "3.4.0", expected: "3.4.0" },
           { tag: "3.3.28", expected: "3.3.28" },
           { tag: "3.3.27", expected: "3.3.27" },
           { tag: "3.3.26", expected: "3.3.26" },
