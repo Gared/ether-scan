@@ -111,7 +111,8 @@ class FileHashLookupService
             '44c96d5f02e66f213649daad94300e2e' => ['3.3.10', '3.3.13'],
             'dcc4e7da4d36ec776dd2f321093de714' => ['3.3.14', '3.3.26'],
             'dd160a915c4d52d01b83f520e376502b' => ['3.3.27', '3.3.28'],
-            'f4ba02d5a650c1a2d81b994bd1436729' => ['3.3.29', null],
+            'f4ba02d5a650c1a2d81b994bd1436729' => ['3.3.29', '3.5.0'],
+            '0e774202f2345cfaf390ea06edc5183e' => ['3.6.0', null],
         ],
         'static/css/iframe_editor.css' => [
             '311d86de82a2adc7d9a1f5da4a3411f7' => ['1.7.0', '1.8.0'],

@@ -224,4 +224,15 @@ readonly class ScanCommandOutputHelper implements ScannerServiceCallbackInterfac
     {
         return $this->consoleLogger;
     }
+
+    public function onSecurityTxtResult(?string $securityTxt): void
+    {
+        if ($securityTxt === null) {
+            $this->symfonyStyle->info('No security.txt found');
+            return;
+        }
+
+        $this->symfonyStyle->writeln('security.txt found');
+        $this->symfonyStyle->writeln($securityTxt, OutputInterface::VERBOSITY_VERBOSE);
+    }
 }

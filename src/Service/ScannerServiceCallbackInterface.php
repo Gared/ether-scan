@@ -34,6 +34,8 @@ interface ScannerServiceCallbackInterface
      */
     public function onScanPluginsList(array $plugins): void;
 
+    public function onSecurityTxtResult(?string $securityTxt): void;
+
     /**
      * @param array<mixed, mixed> $data
      */
