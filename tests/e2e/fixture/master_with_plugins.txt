@@ -31,6 +31,8 @@ Plugins:
 
 
 
+ [INFO] No security.txt found
+
 Starting scan of admin area...
 ==============================
 
