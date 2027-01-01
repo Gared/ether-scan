@@ -11,6 +11,7 @@ use Gared\EtherScan\Service\Scanner\ApiEndpointScanner;
 use Gared\EtherScan\Service\Scanner\BaseUrlScanner;
 use Gared\EtherScan\Service\Scanner\Health\HealthScanner;
 use Gared\EtherScan\Service\Scanner\PluginDefinitionScanner;
+use Gared\EtherScan\Service\Scanner\SecurityTxtScanner;
 use Gared\EtherScan\Service\Scanner\StaticFilesScanner;
 use Gared\EtherScan\Service\Scanner\StatsScanner;
 use Gared\EtherScan\Service\Scanner\TlsCertificateScanner;
@@ -33,6 +34,7 @@ class ScannerService
     private StaticFilesScanner $staticFilesScanner;
     private AdminScanner $adminScanner;
     private PadSocketIoScanner $padSocketIoScanner;
+    private SecurityTxtScanner $securityTxtScanner;
     private StatsScanner $statsScanner;
     private TlsCertificateScanner $tlsCertificateScanner;
 
@@ -74,6 +76,7 @@ class ScannerService
         $this->padSocketIoScanner = new PadSocketIoScanner(
             $this->client,
         );
+        $this->securityTxtScanner = new SecurityTxtScanner($this->client);
         $this->statsScanner = new StatsScanner($this->client);
         $this->tlsCertificateScanner = new TlsCertificateScanner();
     }
@@ -100,6 +103,7 @@ class ScannerService
         $this->healthScanner->scan($config, $versionRangeService, $callback);
         $this->processVersionRanges($callback, $versionRangeService);
         $this->statsScanner->scan($config, $callback);
+        $this->securityTxtScanner->scan($config, $callback);
         $this->adminScanner->scan($config, $callback);
 
         return $config;
